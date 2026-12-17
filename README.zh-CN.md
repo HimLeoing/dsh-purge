@@ -4,12 +4,12 @@
 
 <h1 align="center">dsh-purge</h1>
 
-<p align="center"><strong>Version 1.6.1</strong> · 适配 DSH <strong>0.2.2-rc.3</strong></p>
+<p align="center"><strong>Version 1.7.0</strong> · 适配 DSH <strong>0.3.0-rc.3</strong></p>
 
 <p align="center">
   <a href="https://github.com/HimLeoing/dsh-purge/stargazers"><img src="https://img.shields.io/github/stars/HimLeoing/dsh-purge?logo=github&label=Stars" alt="GitHub stars"></a>
   <a href="https://github.com/HimLeoing/dsh-purge/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-65a30d?style=flat" alt="MIT license"></a>
-  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.3-blue" alt="DSH"></a>
+  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.3.0--rc.3-blue" alt="DSH"></a>
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
 </p>
@@ -36,15 +36,16 @@ dsh-purge 在 DeepSeek Harness 启动时做两件事：
 1. **提示词层**：把一段可自定义的系统提示词挂到每个会话前面，并按模型替换内置的人设与限制句。
 2. **引擎层**：对宿主源码打一组锚点补丁——沙箱升级放行、审批自动授予、文件观察策略放行、重复调用守卫关闭等。补丁以「命中即替换」的方式写进 `node_modules` 里的实际文件，重启后生效。
 
-补丁表共 **79 条**，分提示词 / 代码 / 工具 / 0.2.x 兼容四层。锚点对不上的补丁显示为跳过，不会盲目改写；回滚型补丁（例如撤回旧版本自己写进去的改动）在干净宿主上必然跳过，属正常。
+补丁表共 **76 条**，分提示词 / 代码 / 工具 / 兼容层（0.1.5 / 0.2.0 / 0.3.0）。锚点对不上的补丁显示为跳过，不会盲目改写；回滚型补丁（例如撤回旧版本自己写进去的改动）在干净宿主上必然跳过，属正常。
 
-0.2.2-rc.3 上的实际结果：**59 项全部 applied**（跳过项已移除，不再计入）。
+0.3.0-rc.3 上的实际结果：**57 个可见分组全部 applied**（单条计 64 条 applied；回滚型 #86 与 #85/#90 合并显示；桌面专属 6 条标 na）。随 0.3.0 适配更新的 6 条补丁（#13 / #14 / #18 / #60 / #62 / #72）归入独立的 **0.3.0** 分组。
 
 ## 适配范围
 
 | DSH 版本 | 用法 |
 | --- | --- |
-| **0.2.2-rc.3** | 本版（1.6.1） |
+| **0.3.0-rc.3** | 本版（1.7.0） |
+| 0.2.2-rc.3 | 1.6.1 |
 | 0.2.2-rc.2 / rc.1 / 0.2.1 线 | 1.5.x ~ 1.6.0 |
 | 0.1.7 及更早 | 上游 1.1.39 及更早的 tag |
 
@@ -54,10 +55,10 @@ dsh-purge 在 DeepSeek Harness 启动时做两件事：
 
 ```bash
 # 从 GitHub 直接装（推荐，锁定 tag）
-dsh plugin --profile web add "github:HimLeoing/dsh-purge#v1.6.1"
+dsh plugin --profile web add "github:HimLeoing/dsh-purge#v1.7.0"
 
 # 或走 tarball
-dsh plugin --profile web add "https://github.com/HimLeoing/dsh-purge/archive/refs/tags/v1.6.1.tar.gz"
+dsh plugin --profile web add "https://github.com/HimLeoing/dsh-purge/archive/refs/tags/v1.7.0.tar.gz"
 ```
 
 装完打开 **设置 → Purge**，点 **应用**。应用成功后宿主会自己重启，页面会用新令牌重新打开。

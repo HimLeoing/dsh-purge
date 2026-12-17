@@ -1,9 +1,47 @@
 # 变更记录 / Changelog
 
 对照基线：**1.2.0**（上游最后一代，`dshTarget: 0.2.1-rc.2`）。
-本文件只记 1.3.x / 1.4.x / 1.5.x 分支相对 1.2.0 的**新增、优化、修复**，以及会影响到你的行为变化。
+本文件只记 1.3.x ~ 1.7.x 分支相对 1.2.0 的**新增、优化、修复**，以及会影响到你的行为变化。
 
 Baseline: **1.2.0**. Everything below is what this fork adds, improves, or fixes on top of it.
+
+---
+
+## 1.7.0 — 适配 DeepSeek Harness **0.3.0-rc.3**
+
+`dshTarget` 从 `0.2.2-rc.3` 抬到 `0.3.0-rc.3`。0.3.0 重排了系统提示词的装配、审批管线拆成 hash chunk、PTC 执行器改名，并收紧了几处错误类型；相关补丁锚点全部对齐，同时把随 0.3.0 适配更新的补丁归入独立的 **0.3.0** 分组。
+
+### 新增 0.3.0 分组
+
+设置页的补丁分组新增 `0.3.0`（`layer: "0.3.0 兼容"`），包含随 0.3.0 变化而更新的 6 条补丁：**#13 / #14 / #18 / #60 / #62 / #72**，全部 applied。
+
+### 适配 0.3.0-rc.3 的补丁变化
+
+| 补丁 | 0.3.0 里的变化 | 处理 |
+| --- | --- | --- |
+| **#13** `ESCALATION_WIDENING_EXEMPT` | 第一条 throw 的文案改成 `unsupported sandbox escalation from … to …`，仍是 `SandboxEscalationError` | 新增 pattern |
+| **#14** `ESCALATION_GRANT_UNCONDITIONAL` | `reason` 变成按 `host` 分支的三元式，`displayReason` 多了第三个参数 `host` | 新增 pattern |
+| **#18** `REPEAT_TOOL_REMINDER_DISABLED` | `tools/post-execute` 钩子签名变成 `(exec, result, next)`，`observe(exec, result)` | 新增 pattern |
+| **#40** `COMPLETE_PROMPT_KEEP_INJECT` | `assemble()` 把结果包进 `presentation` 对象，complete 段落改写成一行 `presentation.sections = [completeSection]` | 新增 pattern：complete 模式下仍保留 `dsh-purge` 段落 |
+| **#60** `OFFICIAL_RUN_CODE_APPROVAL_NEUTRAL` | PTC 执行器包从 `dsh-tool-executor-ptc` 改名为 `dsh-tool-registry-ptc` | 目标映射同时保留旧包并指向新包 |
+| **#62** `OFFICIAL_TOOL_ASK_FAILOPEN` | `dsh-tools` 的审批询问搬进 hash 命名的 `lib/shared-*.js`，`pipeline.js` 只剩 re-export | targetFiles 自动扫描 `shared-*.js` chunk |
+| **#72** `MESSAGES_SYSTEM_CURRENT` | `inHistory` 下的系统更新改为 `systemUpdates.push({...})`，否则拼接进 `historySystem` | 新增 pattern：压回 `historySystem` 保留当前提示词 |
+
+### 退出历史舞台的三条补丁（79 → 76）
+
+| 补丁 | 为什么删掉 |
+| --- | --- |
+| **#55** `SYSTEM_PROMPT_REPLACE_HEAD` | 0.3.0 的 `assembleSystemAdmission` 已默认用 `surfaceOp.replace` 替换 system head，旧锚点 `inHistory: preparedCall?.systemPromptUpdate === "in-history"` 在 `agent-loop` 中不存在 |
+| **#87** `HUNG_PROMPT_LF_NEEDLE` | 0.3.0 的 `agent-loop` 不再调用 `renderPrompt(assembly)`，改由系统提示词装配管线统一产出；插件自己的 `system-prompt/assemble` 钩子仍负责注入 |
+| **#88** `HUNG_PROMPT_STRICT_NEEDLE` | 同上，`renderedPrompt` 路径已不在 `agent-loop` |
+
+### 核对结果
+
+在 0.3.0-rc.3 的原始源码上逐条执行锚点匹配后 `applyPatches`：
+
+- Web 面 **57 个可见分组全部 applied**（单条 64 条 applied；回滚型 #86 与已应用的 #85/#90 合并显示，不单独计数）
+- 其余 6 条为桌面专属 `na`，没有 pending
+- `test/gate.mjs` 71 项全过
 
 ---
 

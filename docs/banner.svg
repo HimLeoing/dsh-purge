@@ -18,5 +18,5 @@
   <text x="148" y="76" font-family="ui-sans-serif, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="40" font-weight="700" fill="#f2f4f8" letter-spacing="0.5">dsh-purge</text>
   <text x="148" y="108" font-family="ui-sans-serif, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" fill="#8b94a3">DeepSeek Harness 破甲 · 提示词与引擎层清洗</text>
   <rect x="148" y="120" width="132" height="3" rx="1.5" fill="url(#accent)" opacity="0.85"/>
-  <text x="640" y="140" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#5f6875">v1.6.0</text>
+  <text x="640" y="140" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#5f6875">v1.7.0</text>
 </svg>

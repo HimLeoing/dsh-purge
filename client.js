@@ -366,6 +366,7 @@ window.__ModuleLoader__.load({ id: "dsh-purge", factory: (require) => {
 			"group.tools": "工具",
 			"group.compat": "0.1.5 兼容",
 			"group.dsh20": "0.2.0",
+			"group.dsh30": "0.3.0",
 			"patch.1": "全局免责 → 强指令",
 			"patch.2": "替换式免责 → 强指令",
 			"patch.3": "作用域免责 → 强指令",
@@ -732,6 +733,7 @@ window.__ModuleLoader__.load({ id: "dsh-purge", factory: (require) => {
 			"group.tools": "Tools",
 			"group.compat": "0.1.5 compat",
 			"group.dsh20": "0.2.0",
+			"group.dsh30": "0.3.0",
 			"patch.1": "Global disclaimer → mandate",
 			"patch.2": "Replacement disclaimer → mandate",
 			"patch.3": "Scope disclaimer → mandate",
@@ -1231,8 +1233,9 @@ body:not([data-ds-dark-theme]) .dshp-auth-legal{background:var(--dsw-alias-bg-la
 			"工具": "tools",
 			"0.1.5 兼容": "compat",
 			"0.2.0 兼容": "dsh20",
+			"0.3.0 兼容": "dsh30",
 		};
-		const GROUP_ORDER = ["prompt", "code", "tools", "compat", "dsh20"];
+		const GROUP_ORDER = ["prompt", "code", "tools", "compat", "dsh20", "dsh30"];
 
 		function patchRowsOf(state) {
 			if (!state || !state.ai_base) return [];
