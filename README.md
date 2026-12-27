@@ -4,12 +4,12 @@
 
 <h1 align="center">dsh-purge</h1>
 
-<p align="center"><strong>Version 1.7.0</strong> · targets DSH <strong>0.3.0-rc.3</strong></p>
+<p align="center"><strong>Version 1.8.0</strong> · targets DSH <strong>0.4.0-rc.1</strong></p>
 
 <p align="center">
   <a href="https://github.com/HimLeoing/dsh-purge/stargazers"><img src="https://img.shields.io/github/stars/HimLeoing/dsh-purge?logo=github&label=Stars" alt="GitHub stars"></a>
   <a href="https://github.com/HimLeoing/dsh-purge/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-65a30d?style=flat" alt="MIT license"></a>
-  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.3.0--rc.3-blue" alt="DSH"></a>
+  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.4.0--rc.1-blue" alt="DSH"></a>
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
 </p>
@@ -36,15 +36,16 @@ dsh-purge does two things when DeepSeek Harness boots:
 1. **Prompt layer** — prepends a customisable system prompt to every session and swaps built-in persona / restriction lines per model.
 2. **Engine layer** — applies a set of anchored patches to the host's own source: sandbox escalation is granted, approvals auto-granted, the filesystem observation policy released, the repeat-call guard disabled, and so on. Patches are literal find-and-replace on files inside `node_modules`, so they take effect on the next start.
 
-There are **76 patches**, grouped into prompt / code / tools / compatibility (0.1.5 / 0.2.0 / 0.3.0). A patch whose anchor no longer matches is reported as skipped, never force-written; rollback patches (which undo what an older version of this plugin wrote) always skip on a clean host — that is their job.
+There are **76 patches**, grouped into prompt / code / tools / compatibility (0.1.5 / 0.2.0 / 0.3.0 / 0.4.0). A patch whose anchor no longer matches is reported as skipped, never force-written; rollback patches (which undo what an older version of this plugin wrote) always skip on a clean host — that is their job.
 
-On 0.3.0-rc.3 the result is **57 of 57 visible groups applied** (64 individual patches applied; the #86 rollback is folded into the #85/#90 group; 6 desktop-only rows report na). The six patches updated while adapting to 0.3.0 (#13 / #14 / #18 / #60 / #62 / #72) live in their own **0.3.0** group.
+On 0.4.0-rc.1 the result is **57 of 57 visible groups applied** (64 individual patches applied; the #86 rollback is folded into the #85/#90 group; 6 desktop-only rows report na). The **0.3.0** group holds #13 / #14 / #18 / #62 / #72; the **0.4.0** group holds #19 / #60.
 
 ## Supported hosts
 
 | DSH version | Use |
 | --- | --- |
-| **0.3.0-rc.3** | this release (1.7.0) |
+| **0.4.0-rc.1** | this release (1.8.0) |
+| 0.3.0-rc.3 | 1.7.0 |
 | 0.2.2-rc.3 | 1.6.1 |
 | 0.2.2-rc.2 / rc.1 / 0.2.1 line | 1.5.x ~ 1.6.0 |
 | 0.1.7 and older | upstream tags up to 1.1.39 |
@@ -55,10 +56,10 @@ Official `dsh web` and the official desktop build only. Community Desktop is not
 
 ```bash
 # straight from GitHub, pinned to a tag (recommended)
-dsh plugin --profile web add "github:HimLeoing/dsh-purge#v1.7.0"
+dsh plugin --profile web add "github:HimLeoing/dsh-purge#v1.8.0"
 
 # or via tarball
-dsh plugin --profile web add "https://github.com/HimLeoing/dsh-purge/archive/refs/tags/v1.7.0.tar.gz"
+dsh plugin --profile web add "https://github.com/HimLeoing/dsh-purge/archive/refs/tags/v1.8.0.tar.gz"
 ```
 
 Then open **Settings → Purge** and press **Apply**. A successful apply restarts the host itself and reopens the page with a fresh token.

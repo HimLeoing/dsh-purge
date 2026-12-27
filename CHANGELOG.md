@@ -1,9 +1,53 @@
 # 变更记录 / Changelog
 
 对照基线：**1.2.0**（上游最后一代，`dshTarget: 0.2.1-rc.2`）。
-本文件只记 1.3.x ~ 1.7.x 分支相对 1.2.0 的**新增、优化、修复**，以及会影响到你的行为变化。
+本文件只记 1.3.x ~ 1.8.x 分支相对 1.2.0 的**新增、优化、修复**，以及会影响到你的行为变化。
 
 Baseline: **1.2.0**. Everything below is what this fork adds, improves, or fixes on top of it.
+
+---
+
+## 1.8.0 — 适配 DeepSeek Harness **0.4.0-rc.1**
+
+`dshTarget` 从 `0.3.0-rc.3` 抬到 `0.4.0-rc.1`。0.4.0 移除了 workflow / Ralph 引擎与工具，改了工具结果修剪器的签名，并把 PTC 沙箱升级提示词搬进沙箱核心；相应补丁与红队预设已对齐，新增独立的 **0.4.0** 分组。
+
+### 新增 0.4.0 分组
+
+设置页补丁分组新增 `0.4.0`（`layer: "0.4.0 兼容"`），包含随 0.4.0 适配更新的两条补丁：
+
+| 补丁 | 说明 |
+| --- | --- |
+| **#19** `TOOL_RESULT_PRUNER_DISABLED` | 归入 0.4.0 分组 |
+| **#60** `OFFICIAL_RUN_CODE_APPROVAL_NEUTRAL` | 由 0.3.0 分组移入 0.4.0 分组 |
+
+0.3.0 分组保留 **#13 / #14 / #18 / #62 / #72** 五条，仍然全部 applied。
+
+### 0.4.0 适配
+
+| 补丁 | 0.4.0 里的变化 | 处理 |
+| --- | --- | --- |
+| **#19** `TOOL_RESULT_PRUNER_DISABLED` | `pruneContent(blocks)` 变成 `pruneContent(blocks, limits)`，内部先 `resolveConfig` 出局部 `config` | 新增 pattern，仍直接返回 `null` 禁用修剪 |
+| **#60** `OFFICIAL_RUN_CODE_APPROVAL_NEUTRAL` | PTC 的 escalation 描述搬到 `dsh-sandbox` 的 `ESCALATION_SCHEMA_FIELDS`；长提示词改为“and its nested tool calls”，并删掉 nested-policy 那句 | 目标文件加入 `escalation`（dsh-sandbox），新增 0.4.0 pattern |
+
+### 红队模式：清理 0.4.0 已删除的插件
+
+0.4.0 移除了 workflow 与 Ralph 的工具和引擎，旧预设注册结果为 `registered-broken`：
+
+```
+workflow-ptc (@deepseek-ai/dsh-workflow-ptc): never started
+tool-workflow (@deepseek-ai/dsh-tool-workflow): never started
+tool-ralph (@deepseek-ai/dsh-tool-ralph): never started
+```
+
+- 从预设模板与已安装预设中删掉 4 行：`workflow-worker-thread`、`workflow-ptc`、`tool-workflow`、`tool-ralph`
+- 同时删掉 `delegation` 分组里已无意义的 `isolate.workflowEngine`
+- `needsCompositionRepair()` 改为检测旧预设里是否还残留这些插件行；命中则从新模板刷新一次，刷新后不再每次启动覆盖
+
+### 核对结果
+
+- 重新应用补丁后：Web 面 **57 个可见分组全部 applied**（单条 64 条 applied；桌面专属 6 条 na；回滚型 #86 并入 #85/#90 分组显示）
+- 红队预设 20 个包引用全部存在，0 个缺失；预设可正常解析（19 个声明项）
+- `test/gate.mjs` 71 项全过
 
 ---
 
